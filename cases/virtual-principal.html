@@ -29,7 +29,11 @@
             <a href="../index.html" class="case-nav-brand">Kim Fung</a>
             <nav class="case-nav-links">
                 <a href="../index.html#experience" class="case-nav-link back-link">
-                    <svg class="case-nav-btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    <svg class="case-nav-btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
                     <span class="back-text-full">Back to Journey</span>
                     <span class="back-text-short">Journey</span>
                 </a>
@@ -49,8 +53,8 @@
             <div class="case-window-frame case-figure-portrait">
                 <div class="case-window-viewport">
                     <img src="../assets/system_integration/ar-llm-principal.jpg"
-                        alt="RAG-Integrated Multimodal AI Real-Time Virtual Principal Interface"
-                        width="1059" height="1854" loading="lazy">
+                        alt="RAG-Integrated Multimodal AI Real-Time Virtual Principal Interface" width="1059"
+                        height="1854" loading="lazy">
                 </div>
             </div>
 
@@ -58,7 +62,8 @@
                 <span class="case-kicker">Multimodal AI and Edge Inference</span>
                 <h1 class="case-title">Virtual Principal: Interactive 3D Multimodal AI Avatar</h1>
                 <p class="case-subtitle">
-                    Integrated an end-to-end multimodal AI pipeline (Speech-to-Text, local LLM with RAG, and Text-to-Speech)
+                    Integrated an end-to-end multimodal AI pipeline (Speech-to-Text, local LLM with RAG, and
+                    Text-to-Speech)
                     into Unity, engineering real-time conversational visual feedback on a single local GPU.
                 </p>
 
@@ -93,9 +98,10 @@
                 </p>
                 <p>
                     Executing the full multi-model chain on a single 24GB workstation GPU (Whisper medium STT, bge-m3
-                    RAG retrieval, local LLM generation, and Fish-Speech neural TTS synthesis) required 3 to 5 seconds
-                    of cumulative compute time per conversational turn before audio streaming began. In live trials, if
-                    the avatar remained motionless during this processing window, users assumed the system was frozen,
+                    RAG retrieval, local LLM generation, and Fish-Speech TTS synthesis) could have 3 seconds
+                    latency.
+                    In live trials, if the avatar remained motionless during this processing window, users assumed the
+                    system was frozen,
                     causing turn-taking overlap and interrupted dialogues.
                 </p>
             </div>
@@ -113,7 +119,8 @@
                         <p class="case-decision-body">External cloud APIs risked campus firewall disruptions and
                             violated strict offline data privacy benchmarks required for university VIP deployments.</p>
                         <span class="case-decision-mark mark-discarded" aria-hidden="true">
-                            <img src="../assets/svg/decision-discarded.svg" alt="" width="52" height="52" loading="lazy">
+                            <img src="../assets/svg/decision-discarded.svg" alt="" width="52" height="52"
+                                loading="lazy">
                         </span>
                     </div>
                     <div class="case-decision-card discarded">
@@ -121,7 +128,8 @@
                         <p class="case-decision-body">Playing repetitive spoken fillers like "Let me think about that"
                             sounded artificial, broke user conversational rhythm, and clashed with spoken answers.</p>
                         <span class="case-decision-mark mark-discarded" aria-hidden="true">
-                            <img src="../assets/svg/decision-discarded.svg" alt="" width="52" height="52" loading="lazy">
+                            <img src="../assets/svg/decision-discarded.svg" alt="" width="52" height="52"
+                                loading="lazy">
                         </span>
                     </div>
                     <div class="case-decision-card chosen">
@@ -141,7 +149,9 @@
             <h2 class="case-section-title">Deployment Setup and On-Site Debugging</h2>
             <div class="case-body">
                 <p>
-                    Deploying the offline avatar in the open university reception lobby required on-site collaboration with the AI engineering team from Taipei. Together, we calibrated physical acoustics, camera angles, RAG generation pipelines, and workstation inference telemetry before showcase attendees arrived.
+                    Deploying the offline avatar in the open university reception lobby required on-site collaboration
+                    with the AI engineering team from Taipei. Together, we calibrated physical acoustics, camera angles,
+                    RAG generation pipelines, and workstation inference telemetry before showcase attendees arrived.
                 </p>
 
                 <div class="vp-album-spread">
@@ -153,7 +163,8 @@
                                     width="903" height="675" loading="lazy">
                             </div>
                             <figcaption class="vp-photo-meta">
-                                <p class="vp-photo-desc">Configuring the RAG generation and directional audio hardware with AI engineering team in the lobby before showcase opening.</p>
+                                <p class="vp-photo-desc">Configuring the RAG generation and directional audio hardware
+                                    with AI engineering team in the lobby before showcase opening.</p>
                             </figcaption>
                         </figure>
 
@@ -164,7 +175,8 @@
                                     width="719" height="956" loading="lazy">
                             </div>
                             <figcaption class="vp-photo-meta">
-                                <p class="vp-photo-desc">Live demo kiosk featuring the directional microphone, camera head tracking, and dedicated audio mixer.</p>
+                                <p class="vp-photo-desc">Live demo kiosk featuring the directional microphone, camera
+                                    head tracking, and dedicated audio mixer.</p>
                             </figcaption>
                         </figure>
 
@@ -175,7 +187,8 @@
                                     width="719" height="955" loading="lazy">
                             </div>
                             <figcaption class="vp-photo-meta">
-                                <p class="vp-photo-desc">Terminal inspection monitoring live Whisper ASR transcriptions, RAG retrieval context, and TTS error traces.</p>
+                                <p class="vp-photo-desc">Terminal inspection monitoring live Whisper ASR transcriptions,
+                                    RAG retrieval context, and TTS error traces.</p>
                             </figcaption>
                         </figure>
                     </div>
@@ -202,27 +215,34 @@
 
                     <!-- Left: Staggered Stack Column -->
                     <div class="pipeline-stack-column" role="tablist" aria-label="Pipeline Engineering Challenges">
-                        <label for="pipeline-tab-1" class="pipeline-card pipeline-card-1" role="tab" id="tab-audio-input" aria-selected="true" aria-controls="pipeline-panel-1" tabindex="0">
+                        <label for="pipeline-tab-1" class="pipeline-card pipeline-card-1" role="tab"
+                            id="tab-audio-input" aria-selected="true" aria-controls="pipeline-panel-1" tabindex="0">
                             <span class="pipeline-card-kicker">Acoustic Input</span>
                             <div class="pipeline-card-title">Microphone Audio Input Quality</div>
                         </label>
 
-                        <label for="pipeline-tab-2" class="pipeline-card pipeline-card-2" role="tab" id="tab-asr-cutoff" aria-selected="false" aria-controls="pipeline-panel-2" tabindex="0">
+                        <label for="pipeline-tab-2" class="pipeline-card pipeline-card-2" role="tab" id="tab-asr-cutoff"
+                            aria-selected="false" aria-controls="pipeline-panel-2" tabindex="0">
                             <span class="pipeline-card-kicker">ASR & Endpoint</span>
                             <div class="pipeline-card-title">ASR Model Selection & Speech Cutoff</div>
                         </label>
 
-                        <label for="pipeline-tab-3" class="pipeline-card pipeline-card-3" role="tab" id="tab-rag-threshold" aria-selected="false" aria-controls="pipeline-panel-3" tabindex="0">
+                        <label for="pipeline-tab-3" class="pipeline-card pipeline-card-3" role="tab"
+                            id="tab-rag-threshold" aria-selected="false" aria-controls="pipeline-panel-3" tabindex="0">
                             <span class="pipeline-card-kicker">Vector Retrieval</span>
                             <div class="pipeline-card-title">RAG Retrieval & Similarity Threshold</div>
                         </label>
 
-                        <label for="pipeline-tab-4" class="pipeline-card pipeline-card-4" role="tab" id="tab-latency-profiling" aria-selected="false" aria-controls="pipeline-panel-4" tabindex="0">
+                        <label for="pipeline-tab-4" class="pipeline-card pipeline-card-4" role="tab"
+                            id="tab-latency-profiling" aria-selected="false" aria-controls="pipeline-panel-4"
+                            tabindex="0">
                             <span class="pipeline-card-kicker">Stage Telemetry</span>
                             <div class="pipeline-card-title">Per-Step Latency Profiling</div>
                         </label>
 
-                        <label for="pipeline-tab-5" class="pipeline-card pipeline-card-5" role="tab" id="tab-chinese-rendering" aria-selected="false" aria-controls="pipeline-panel-5" tabindex="0">
+                        <label for="pipeline-tab-5" class="pipeline-card pipeline-card-5" role="tab"
+                            id="tab-chinese-rendering" aria-selected="false" aria-controls="pipeline-panel-5"
+                            tabindex="0">
                             <span class="pipeline-card-kicker">Host Locale</span>
                             <div class="pipeline-card-title">Traditional Chinese Rendering</div>
                         </label>
@@ -231,42 +251,70 @@
                     <!-- Right: Borderless Panel -->
                     <div class="pipeline-detail-column">
                         <!-- Panel 1: Microphone Audio Input Quality -->
-                        <div class="pipeline-panel pipeline-panel-1" id="pipeline-panel-1" role="tabpanel" aria-labelledby="tab-audio-input">
+                        <div class="pipeline-panel pipeline-panel-1" id="pipeline-panel-1" role="tabpanel"
+                            aria-labelledby="tab-audio-input">
                             <h3 class="pipeline-panel-title">Microphone Audio Input Quality</h3>
                             <p class="pipeline-panel-desc">
-                                The kiosk deployed in an open university lobby with ambient crowd noise and echo from marble surfaces. Microphone placement, gain staging, and noise floor directly affected downstream ASR accuracy. We tested different microphone positions and pickup patterns to maximize signal-to-noise ratio at the kiosk.
+                                The kiosk deployed in an open university lobby with ambient crowd noise and echo from
+                                marble surfaces. Microphone placement, gain staging, and noise floor directly affected
+                                downstream ASR accuracy. We tested different microphone positions and pickup patterns to
+                                maximize signal-to-noise ratio at the kiosk.
                             </p>
                         </div>
 
                         <!-- Panel 2: ASR Model Selection and Speech Cutoff Timing -->
-                        <div class="pipeline-panel pipeline-panel-2" id="pipeline-panel-2" role="tabpanel" aria-labelledby="tab-asr-cutoff">
+                        <div class="pipeline-panel pipeline-panel-2" id="pipeline-panel-2" role="tabpanel"
+                            aria-labelledby="tab-asr-cutoff">
                             <h3 class="pipeline-panel-title">ASR Model Selection and Speech Cutoff Timing</h3>
                             <p class="pipeline-panel-desc">
-                                We evaluated multiple ASR models for Mandarin accuracy on consumer-grade audio input. The final choice was Whisper medium, balancing transcription quality against inference speed on local GPU. A critical sub-problem was speech endpoint detection: when to cut off the audio stream and send the transcript forward. If the cutoff triggered too early, the sentence was incomplete and the LLM received a fragment. If it waited too long, it added unnecessary latency to every turn. We tuned the energy threshold and silence duration to find the minimum reliable pause.
+                                We evaluated multiple ASR models for Mandarin accuracy on consumer-grade audio input.
+                                The final choice was Whisper medium, balancing transcription quality against inference
+                                speed on local GPU. A critical sub-problem was speech endpoint detection: when to cut
+                                off the audio stream and send the transcript forward. If the cutoff triggered too early,
+                                the sentence was incomplete and the LLM received a fragment. If it waited too long, it
+                                added unnecessary latency to every turn. We tuned the energy threshold and silence
+                                duration to find the minimum reliable pause.
                             </p>
                         </div>
 
                         <!-- Panel 3: RAG Retrieval and Similarity Threshold Tuning -->
-                        <div class="pipeline-panel pipeline-panel-3" id="pipeline-panel-3" role="tabpanel" aria-labelledby="tab-rag-threshold">
+                        <div class="pipeline-panel pipeline-panel-3" id="pipeline-panel-3" role="tabpanel"
+                            aria-labelledby="tab-rag-threshold">
                             <h3 class="pipeline-panel-title">RAG Retrieval and Similarity Threshold Tuning</h3>
                             <p class="pipeline-panel-desc">
-                                Teachers from different departments provided question-and-answer pairs as the knowledge base. I worked with the engineering team from Taipei to build the RAG system using RAGFlow with the bge-m3 vector embedding model. We tested the cosine similarity filter threshold extensively. The sweet spot was 0.6: setting the threshold too low increased hallucination because irrelevant passages passed through to the LLM context. Setting it too high filtered out genuinely useful content and returned no matches, leaving the LLM without grounding.
+                                Teachers from different departments provided question-and-answer pairs as the knowledge
+                                base. I worked with the engineering team from Taipei to build the RAG system using
+                                RAGFlow with the bge-m3 vector embedding model. We tested the cosine similarity filter
+                                threshold extensively. The sweet spot was 0.6: setting the threshold too low increased
+                                hallucination because irrelevant passages passed through to the LLM context. Setting it
+                                too high filtered out genuinely useful content and returned no matches, leaving the LLM
+                                without grounding.
                             </p>
                         </div>
 
                         <!-- Panel 4: Per-Step Latency Profiling -->
-                        <div class="pipeline-panel pipeline-panel-4" id="pipeline-panel-4" role="tabpanel" aria-labelledby="tab-latency-profiling">
+                        <div class="pipeline-panel pipeline-panel-4" id="pipeline-panel-4" role="tabpanel"
+                            aria-labelledby="tab-latency-profiling">
                             <h3 class="pipeline-panel-title">Per-Step Latency Profiling</h3>
                             <p class="pipeline-panel-desc">
-                                To reduce end-to-end latency, we profiled every stage independently: microphone input to Whisper ASR, ASR output to the bge-m3 embedding model, vector search and reranking, LLM generation, and Fish-Speech TTS synthesis. Each stage had its own compute cost and queuing overhead. Reducing total turn time required identifying which stages dominated the budget and whether any could overlap or stream.
+                                To reduce end-to-end latency, we profiled every stage independently: microphone input to
+                                Whisper ASR, ASR output to the bge-m3 embedding model, vector search and reranking, LLM
+                                generation, and Fish-Speech TTS synthesis. Each stage had its own compute cost and
+                                queuing overhead. Reducing total turn time required identifying which stages dominated
+                                the budget and whether any could overlap or stream.
                             </p>
                         </div>
 
                         <!-- Panel 5: Traditional Chinese Rendering -->
-                        <div class="pipeline-panel pipeline-panel-5" id="pipeline-panel-5" role="tabpanel" aria-labelledby="tab-chinese-rendering">
+                        <div class="pipeline-panel pipeline-panel-5" id="pipeline-panel-5" role="tabpanel"
+                            aria-labelledby="tab-chinese-rendering">
                             <h3 class="pipeline-panel-title">Traditional Chinese Rendering</h3>
                             <p class="pipeline-panel-desc">
-                                The deployment workstation ran Windows with Traditional Chinese locale (cp950/Big5). Third-party model outputs and library strings sometimes contained Simplified Chinese characters that could not be encoded by the system console, causing crashes in the TTS module. We traced each encoding error to its source and ensured all user-facing text rendered in Traditional Chinese.
+                                The deployment workstation ran Windows with Traditional Chinese locale (cp950/Big5).
+                                Third-party model outputs and library strings sometimes contained Simplified Chinese
+                                characters that could not be encoded by the system console, causing crashes in the TTS
+                                module. We traced each encoding error to its source and ensured all user-facing text
+                                rendered in Traditional Chinese.
                             </p>
                         </div>
                     </div>
@@ -286,28 +334,35 @@
                     <div class="vp-quad-cell vp-cell-feedback">
                         <h3 class="vp-cell-title">Conversational State Feedback</h3>
                         <p class="vp-cell-desc">
-                            Integrated real-time audio energy detectors that identified the exact millisecond user speech finished. The avatar immediately transitioned into attentive listening and nodding micro-gestures, giving users instant visual confirmation that their query was being processed.
+                            Integrated real-time audio energy detectors that identified the exact millisecond user
+                            speech finished. The avatar immediately transitioned into attentive listening and nodding
+                            micro-gestures, giving users instant visual confirmation that their query was being
+                            processed.
                         </p>
                     </div>
 
                     <div class="vp-quad-cell vp-cell-sentiment">
                         <h3 class="vp-cell-title">Sentiment-Driven Facial Blendshapes</h3>
                         <p class="vp-cell-desc">
-                            Connected backend LLM sentiment metadata to facial blendshapes in Unity, allowing the avatar to adopt appropriate emotional expressions as speech audio began streaming.
+                            Connected backend LLM sentiment metadata to facial blendshapes in Unity, allowing the avatar
+                            to adopt appropriate emotional expressions as speech audio began streaming.
                         </p>
                     </div>
 
                     <div class="vp-quad-cell vp-cell-tracking">
                         <h3 class="vp-cell-title">Camera Head Tracking</h3>
                         <p class="vp-cell-desc">
-                            Implemented vision-based head tracking to maintain continuous, natural eye contact as visitors moved physically in front of the display.
+                            Implemented vision-based head tracking to maintain continuous, natural eye contact as
+                            visitors moved physically in front of the display.
                         </p>
                     </div>
 
                     <div class="vp-quad-cell vp-cell-sync">
                         <h3 class="vp-cell-title">Packet Synchronization</h3>
                         <p class="vp-cell-desc">
-                            Aligned audio chunk and viseme packet sequencing between local Python inference processes and the Unity C# rendering engine, eliminating lip-sync drift during multi-turn interactions.
+                            Aligned audio chunk and viseme packet sequencing between local Python inference processes
+                            and the Unity C# rendering engine, eliminating lip-sync drift during multi-turn
+                            interactions.
                         </p>
                     </div>
                 </div>
@@ -318,7 +373,8 @@
             <h2 class="case-section-title">Technical Stack</h2>
             <div class="case-body">
                 <p>
-                    The offline multimodal interactive avatar operated on a single local GPU workstation with end-to-end hardware-software coordination:
+                    The offline multimodal interactive avatar operated on a single local GPU workstation with end-to-end
+                    hardware-software coordination:
                 </p>
 
                 <div class="vp-tech-grid">
@@ -326,42 +382,50 @@
                         <span class="vp-tech-kicker">Speech Recognition</span>
                         <h3 class="vp-tech-name">Whisper medium</h3>
                         <p class="vp-tech-detail">
-                            Local Whisper ASR model calibrated with custom energy thresholds and silence windows to balance transcription accuracy in reverberant acoustic environments against GPU inference speed.
+                            Local Whisper ASR model calibrated with custom energy thresholds and silence windows to
+                            balance transcription accuracy in reverberant acoustic environments against GPU inference
+                            speed.
                         </p>
                     </div>
                     <div class="vp-tech-card">
                         <span class="vp-tech-kicker">Knowledge Retrieval</span>
                         <h3 class="vp-tech-name">RAGFlow with bge-m3</h3>
                         <p class="vp-tech-detail">
-                            Institutional knowledge base chunked and indexed via bge-m3 embeddings, running cosine similarity vector matching with an empirical 0.6 threshold to prevent hallucinations.
+                            Institutional knowledge base chunked and indexed via bge-m3 embeddings, running cosine
+                            similarity vector matching with an empirical 0.6 threshold to prevent hallucinations.
                         </p>
                     </div>
                     <div class="vp-tech-card">
                         <span class="vp-tech-kicker">LLM Engine</span>
                         <h3 class="vp-tech-name">Llama 3 8B with Ollama</h3>
                         <p class="vp-tech-detail">
-                            On-device Llama 3 8B model served via Ollama, generating contextual responses to visitor queries without external cloud API dependencies or recurring operational bandwidth costs.
+                            On-device Llama 3 8B model served via Ollama, generating contextual responses to visitor
+                            queries without external cloud API dependencies or recurring operational bandwidth costs.
                         </p>
                     </div>
                     <div class="vp-tech-card">
                         <span class="vp-tech-kicker">Speech Synthesis</span>
                         <h3 class="vp-tech-name">Fish-Speech TTS</h3>
                         <p class="vp-tech-detail">
-                            High-fidelity voice synthesis generating natural Chinese audio payloads coupled with phoneme-level timing visemes.
+                            High-fidelity voice synthesis generating natural Chinese audio payloads coupled with
+                            phoneme-level timing visemes.
                         </p>
                     </div>
                     <div class="vp-tech-card">
                         <span class="vp-tech-kicker">Client Application</span>
                         <h3 class="vp-tech-name">Unity C# 3D Avatar</h3>
                         <p class="vp-tech-detail">
-                            3D avatar rendering engine with camera-based head tracking, facial blendshape synchronization, and an event-driven state machine driving instant listening and nodding gestures.
+                            3D avatar rendering engine with camera-based head tracking, facial blendshape
+                            synchronization, and an event-driven state machine driving instant listening and nodding
+                            gestures.
                         </p>
                     </div>
                     <div class="vp-tech-card">
                         <span class="vp-tech-kicker">Host Environment</span>
                         <h3 class="vp-tech-name">Dedicated 24GB GPU & Locale Pipeline</h3>
                         <p class="vp-tech-detail">
-                            Windows workstation with a dedicated 24GB GPU, configured with Python string encoding filters to prevent cp950 Big5 character set crashes.
+                            Windows workstation with a dedicated 24GB GPU, configured with Python string encoding
+                            filters to prevent cp950 Big5 character set crashes.
                         </p>
                     </div>
                 </div>
