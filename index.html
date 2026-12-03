@@ -45,8 +45,8 @@
             </a>
 
             <nav class="nav-menu" id="nav-menu">
-                <a href="#showcases" class="nav-link">My works</a>
                 <a href="#research" class="nav-link">Research and spatial</a>
+                <a href="#showcases" class="nav-link">My works</a>
                 <a href="#track-record" class="nav-link">Track record</a>
                 <a href="#contact" class="nav-link nav-btn">Contact</a>
             </nav>
@@ -104,6 +104,144 @@
             </div>
         </section>
 
+        <!-- Section: Empirical Research and Spatial Computing -->
+        <section id="research" class="research-section" aria-label="Empirical research and spatial computing">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Empirical research and spatial computing</h2>
+                    <p class="section-intro">
+                        Peer reviewed Virtual Reality research on audio visual sensory conflict published at IEEE ICVR
+                        2026, paired with real time 3D Gaussian Splatting scene reconstruction in Three.js.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Immersive VR Research Gameplay -->
+            <div id="immersive" class="immersive-full" aria-label="Immersive VR research gameplay">
+                <div class="immersive-viewport">
+                    <!-- Chapter 0 (Stage 2: first video below hero) -->
+                    <figure class="immersive-slide active" data-chapter="0">
+                        <video preload="none" playsinline class="immersive-video" data-immersive-video data-stage="2">
+                            <source data-src="assets/research/vr-sound-localization-testing.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </figure>
+                    <!-- Chapter 1 (Stage 4: idle / on-demand chapter switch) -->
+                    <figure class="immersive-slide" data-chapter="1">
+                        <video preload="none" playsinline class="immersive-video" data-immersive-video data-stage="4">
+                            <source data-src="assets/research/sound-localization-gameplay.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </figure>
+                    <!-- Chapter 2 (Stage 4: idle / on-demand chapter switch) -->
+                    <figure class="immersive-slide" data-chapter="2">
+                        <video preload="none" playsinline class="immersive-video" data-immersive-video data-stage="4">
+                            <source data-src="assets/research/incongruent-gameplay.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </figure>
+
+                    <div class="immersive-shade" aria-hidden="true"></div>
+
+                    <div class="immersive-hud-top">
+                        <span class="immersive-kicker" id="immersive-kicker">Familiarization</span>
+                        <h2 class="immersive-title" id="immersive-title">1. Hear the space</h2>
+                    </div>
+
+                    <span class="immersive-counter" id="immersive-counter">1 / 3</span>
+
+                    <button type="button" class="immersive-arrow immersive-arrow-left" id="immersive-prev"
+                        aria-label="Previous video">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.4"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <button type="button" class="immersive-arrow immersive-arrow-right" id="immersive-next"
+                        aria-label="Next video">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="2.4"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+
+                    <div class="immersive-center" id="immersive-center">
+                        <button type="button" class="immersive-btn" id="immersive-play" aria-label="Play video">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8 5 L19 12 L8 19 Z" fill="currentColor" />
+                            </svg>
+                        </button>
+                        <button type="button" class="immersive-btn" id="immersive-mute" aria-label="Mute video">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 9 L4 15 L8 15 L13 19 L13 5 L8 9 Z" fill="currentColor" />
+                                <path d="M16 9 Q18.5 12 16 15 M18.5 6.5 Q23 12 18.5 17.5" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="immersive-hud-bottom">
+                        <div class="immersive-desc-wrap">
+                            <p class="immersive-desc active" data-chapter-desc="0">Animal calls around you in
+                                third order Ambisonics, calibrating your ears before the task.</p>
+                            <p class="immersive-desc" data-chapter-desc="1">Visual cues aligned with sound vs all dark
+                                silence, the two baselines (6.90° vs 9.62°).</p>
+                            <p class="immersive-desc" data-chapter-desc="2">Visible decoy, hidden source 60 to 65° away,
+                                where vision hijacks hearing (60.35°, VBI 0.738).</p>
+                        </div>
+                        <a href="cases/ieee-vr-conflict.html" class="immersive-case-link">Read full research paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gaussian Splatting Room Editor (Stage 3: follows VR showcase) -->
+            <div id="splat-room" class="immersive-full" aria-label="Gaussian Splatting 3D room editor">
+                <div class="immersive-viewport">
+                    <figure class="splat-slide">
+                        <video preload="none" playsinline class="immersive-video" id="splat-video" data-immersive-video
+                            data-stage="3">
+                            <source data-src="assets/gaussian_room/gaussian_splatting_video.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </figure>
+
+                    <div class="immersive-shade" aria-hidden="true"></div>
+
+                    <div class="immersive-hud-top">
+                        <span class="immersive-kicker">Gaussian Splatting · WebGL performance</span>
+                        <h2 class="immersive-title">Gaussian Splatting 3D Room Editor</h2>
+                    </div>
+
+                    <div class="immersive-center" id="splat-center">
+                        <button type="button" class="immersive-btn" id="splat-play" aria-label="Play video">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8 5 L19 12 L8 19 Z" fill="currentColor" />
+                            </svg>
+                        </button>
+                        <button type="button" class="immersive-btn" id="splat-mute" aria-label="Mute video">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 9 L4 15 L8 15 L13 19 L13 5 L8 9 Z" fill="currentColor" />
+                                <path d="M16 9 Q18.5 12 16 15 M18.5 6.5 Q23 12 18.5 17.5" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="immersive-hud-bottom">
+                        <div class="immersive-desc-wrap">
+                            <p class="immersive-desc active">A scanned interior rendered in Three.js at 1.57M
+                                Gaussian splats, optimized for mobile WebGL memory budgets with real time spatial
+                                transform gizmos.</p>
+                        </div>
+                        <div class="splat-hud-actions">
+                            <a href="splat-viewer.html" class="splat-cta-primary">Enter the 3D room</a>
+                            <a href="cases/splat-room-editor.html" class="immersive-case-link">Read the build story</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Section: My works -->
         <section id="showcases" class="showcases-section" aria-label="My works">
             <div id="experience" style="position: absolute; top: 0; left: 0;" aria-hidden="true"></div>
@@ -128,8 +266,8 @@
                                     <div class="phone-speaker" aria-hidden="true"></div>
                                     <div class="phone-screen">
                                         <video id="mrke-showcase-video" poster="assets/hair_app/hair_app_poster.jpg"
-                                            data-src="assets/hair_app/hair_app_display2.mp4" muted loop playsinline
-                                            preload="none" disablepictureinpicture
+                                            data-src="assets/hair_app/hair_app_display2.mp4" data-lazy-autoplay muted
+                                            loop playsinline preload="none" disablepictureinpicture
                                             aria-label="Screen recording of the 360 degree 3D hairstyle viewer application">
                                             Sorry, your browser does not support embedded videos.
                                         </video>
@@ -215,10 +353,10 @@
                         <figure class="flagship-media">
                             <a href="cases/stratawright.html"
                                 aria-label="Explore Stratawright agentic audio workstation case study">
-                                <video autoplay muted loop playsinline preload="none"
-                                    poster="assets/daw/daw-usecase-poster.jpg"
+                                <video id="stratawright-showcase-video" data-lazy-autoplay muted loop playsinline
+                                    preload="none" poster="assets/daw/daw-usecase-poster.jpg"
                                     aria-label="Stratawright DAW automating a multitrack session via agent CLI commands">
-                                    <source src="assets/daw/daw-usecase.mp4" type="video/mp4">
+                                    <source data-src="assets/daw/daw-usecase.mp4" type="video/mp4">
                                     Your browser does not support embedded videos.
                                 </video>
                             </a>
@@ -266,144 +404,6 @@
                             <a href="cases/collaragent.html" class="flagship-link">Explore case study</a>
                         </div>
                     </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section: Empirical Research and Spatial Computing -->
-        <section id="research" class="research-section" aria-label="Empirical research and spatial computing">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Empirical research and spatial computing</h2>
-                    <p class="section-intro">
-                        Peer reviewed Virtual Reality research on audio visual sensory conflict published at IEEE ICVR
-                        2026, paired with real time 3D Gaussian Splatting scene reconstruction in Three.js.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Immersive VR Research Gameplay -->
-            <div id="immersive" class="immersive-full" aria-label="Immersive VR research gameplay">
-                <div class="immersive-viewport">
-                    <!-- Chapter 0 -->
-                    <figure class="immersive-slide active" data-chapter="0">
-                        <video preload="none" playsinline class="immersive-video" data-immersive-video data-stage="3">
-                            <source data-src="assets/research/vr-sound-localization-testing.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </figure>
-                    <!-- Chapter 1 -->
-                    <figure class="immersive-slide" data-chapter="1">
-                        <video preload="none" playsinline class="immersive-video" data-immersive-video data-stage="3">
-                            <source data-src="assets/research/sound-localization-gameplay.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </figure>
-                    <!-- Chapter 2 -->
-                    <figure class="immersive-slide" data-chapter="2">
-                        <video preload="none" playsinline class="immersive-video" data-immersive-video data-stage="3">
-                            <source data-src="assets/research/incongruent-gameplay.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </figure>
-
-                    <div class="immersive-shade" aria-hidden="true"></div>
-
-                    <div class="immersive-hud-top">
-                        <span class="immersive-kicker" id="immersive-kicker">Familiarization</span>
-                        <h2 class="immersive-title" id="immersive-title">1. Hear the space</h2>
-                    </div>
-
-                    <span class="immersive-counter" id="immersive-counter">1 / 3</span>
-
-                    <button type="button" class="immersive-arrow immersive-arrow-left" id="immersive-prev"
-                        aria-label="Previous video">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.4"
-                                stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                    </button>
-                    <button type="button" class="immersive-arrow immersive-arrow-right" id="immersive-next"
-                        aria-label="Next video">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="2.4"
-                                stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                    </button>
-
-                    <div class="immersive-center" id="immersive-center">
-                        <button type="button" class="immersive-btn" id="immersive-play" aria-label="Play video">
-                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M8 5 L19 12 L8 19 Z" fill="currentColor" />
-                            </svg>
-                        </button>
-                        <button type="button" class="immersive-btn" id="immersive-mute" aria-label="Mute video">
-                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M4 9 L4 15 L8 15 L13 19 L13 5 L8 9 Z" fill="currentColor" />
-                                <path d="M16 9 Q18.5 12 16 15 M18.5 6.5 Q23 12 18.5 17.5" fill="none"
-                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                            </svg>
-                        </button>
-                    </div>
-
-                    <div class="immersive-hud-bottom">
-                        <div class="immersive-desc-wrap">
-                            <p class="immersive-desc active" data-chapter-desc="0">Animal calls around you in
-                                third order Ambisonics, calibrating your ears before the task.</p>
-                            <p class="immersive-desc" data-chapter-desc="1">Visual cues aligned with sound vs all dark
-                                silence, the two baselines (6.90° vs 9.62°).</p>
-                            <p class="immersive-desc" data-chapter-desc="2">Visible decoy, hidden source 60 to 65° away,
-                                where vision hijacks hearing (60.35°, VBI 0.738).</p>
-                        </div>
-                        <a href="cases/ieee-vr-conflict.html" class="immersive-case-link">Read full research paper</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Gaussian Splatting Room Editor -->
-            <div id="splat-room" class="immersive-full" aria-label="Gaussian Splatting 3D room editor">
-                <div class="immersive-viewport">
-                    <figure class="splat-slide">
-                        <video preload="none" playsinline class="immersive-video" id="splat-video" data-immersive-video
-                            data-stage="2">
-                            <source data-src="assets/gaussian_room/gaussian_splatting_video.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </figure>
-
-                    <div class="immersive-shade" aria-hidden="true"></div>
-
-                    <div class="immersive-hud-top">
-                        <span class="immersive-kicker">Gaussian Splatting · WebGL performance</span>
-                        <h2 class="immersive-title">Gaussian Splatting 3D Room Editor</h2>
-                    </div>
-
-                    <div class="immersive-center" id="splat-center">
-                        <button type="button" class="immersive-btn" id="splat-play" aria-label="Play video">
-                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M8 5 L19 12 L8 19 Z" fill="currentColor" />
-                            </svg>
-                        </button>
-                        <button type="button" class="immersive-btn" id="splat-mute" aria-label="Mute video">
-                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M4 9 L4 15 L8 15 L13 19 L13 5 L8 9 Z" fill="currentColor" />
-                                <path d="M16 9 Q18.5 12 16 15 M18.5 6.5 Q23 12 18.5 17.5" fill="none"
-                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                            </svg>
-                        </button>
-                    </div>
-
-                    <div class="immersive-hud-bottom">
-                        <div class="immersive-desc-wrap">
-                            <p class="immersive-desc active">A scanned interior rendered in Three.js at 1.57M
-                                Gaussian splats, optimized for mobile WebGL memory budgets with real time spatial
-                                transform gizmos.</p>
-                        </div>
-                        <div class="splat-hud-actions">
-                            <a href="splat-viewer.html" class="splat-cta-primary">Enter the 3D room</a>
-                            <a href="cases/splat-room-editor.html" class="immersive-case-link">Read the build story</a>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>

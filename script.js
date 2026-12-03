@@ -11,12 +11,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const ICON_VOL_OFF = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 L4 15 L8 15 L13 19 L13 5 L8 9 Z" fill="currentColor"/><path d="M16.5 10.5 L21.5 15.5 M21.5 10.5 L16.5 15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
     // ----------------------------------------------------
-    // 0. Staged Asset Loading: Stage 1 (3D hero) -> Stage 2 (immersive) -> Stage 3 (rest)
-    // Stage 1 is prioritized via <modulepreload>/<preload> in <head>.
-    // This controller holds back Stage 2/3 video fetches until Stage 1 is ready.
+    // 0. Staged Asset Loading:
+    //    Stage 1: Hero 3D (#hero-title-3d + #hero-skills-sphere)
+    //    Stage 2: #immersive Chapter 0 (first video below hero)
+    //    Stage 3: #splat-room (Gaussian Splatting preview)
+    //    Stage 4: #immersive Chapters 1-2 (idle / on-demand)
+    //    Below-the-fold: [data-lazy-autoplay] showcase videos via IntersectionObserver
     // ----------------------------------------------------
-    function ensureVideoSource(video) {
-        if (!video || video.dataset.loaded === 'true') return;
+    function ensureVideoSource(video, preloadMode = 'metadata') {
+        if (!video) return;
+        if (preloadMode && video.preload !== 'auto') {
+            video.preload = preloadMode;
+        }
+        if (video.dataset.loaded === 'true') return;
         const srcEl = video.querySelector('source[data-src]');
         if (srcEl && !srcEl.getAttribute('src')) {
             srcEl.setAttribute('src', srcEl.getAttribute('data-src'));
@@ -31,32 +38,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function waitForHeroReady(timeoutMs = 3500) {
         return new Promise((resolve) => {
-            const heroCanvas = document.getElementById('hero-3d-canvas');
-            if (!heroCanvas || heroCanvas.querySelector('canvas')) {
+            const heroTargets = [
+                document.getElementById('hero-title-3d'),
+                document.getElementById('hero-skills-sphere')
+            ].filter(Boolean);
+            const isHeroMounted = () =>
+                heroTargets.length === 0 || heroTargets.every((el) => el.querySelector('canvas'));
+
+            if (isHeroMounted()) {
                 resolve();
                 return;
             }
+
             let done = false;
+            const observers = [];
             const finish = () => {
                 if (done) return;
                 done = true;
+                observers.forEach((mo) => mo.disconnect());
                 resolve();
             };
-            // Resolve early as soon as hero WebGL canvas mounts
-            if (heroCanvas && 'MutationObserver' in window) {
-                const mo = new MutationObserver(() => {
-                    if (heroCanvas.querySelector('canvas')) {
-                        mo.disconnect();
-                        finish();
-                    }
+
+            // Resolve early as soon as hero WebGL canvases mount
+            if ('MutationObserver' in window) {
+                heroTargets.forEach((el) => {
+                    if (el.querySelector('canvas')) return;
+                    const mo = new MutationObserver(() => {
+                        if (isHeroMounted()) finish();
+                    });
+                    mo.observe(el, { childList: true, subtree: true });
+                    observers.push(mo);
                 });
-                mo.observe(heroCanvas, { childList: true, subtree: true });
-                setTimeout(() => mo.disconnect(), timeoutMs);
             }
+
             if (document.readyState === 'complete') {
-                setTimeout(finish, 600);
+                setTimeout(finish, 800);
             } else {
-                window.addEventListener('load', () => setTimeout(finish, 600), { once: true });
+                window.addEventListener('load', () => setTimeout(finish, 800), { once: true });
             }
             setTimeout(finish, timeoutMs);
         });
@@ -70,58 +88,49 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Stage 2: 3D Room preview (directly after hero)
+    // Stage 2: Immersive VR Chapter 0 (first showcase below hero + tagline)
+    // Stage 3: Gaussian Splatting 3D Room preview (follows VR showcase)
+    // Stage 4: Remaining VR chapters (staggered during idle time or on chapter switch)
+    const stagedImmersiveVideos = Array.from(document.querySelectorAll('#immersive video[data-immersive-video]'));
+    const immersiveSection = document.getElementById('immersive');
     const splatSection = document.getElementById('splat-room');
     const splatVideoEl = document.getElementById('splat-video');
     let stage2Done = false;
-    let stage3Started = false;
+    let stage3Done = false;
+    let stage4Started = false;
 
-    function loadStage2Splat() {
+    function loadStage2ImmersiveLead() {
         if (stage2Done) return;
         stage2Done = true;
-        if (splatVideoEl) ensureVideoSource(splatVideoEl);
-        // Once 3D room video source is set, queue Stage 3 (VR sequence) during idle time
-        idleRun(loadStage3VRSequence, 600);
+        if (stagedImmersiveVideos[0]) ensureVideoSource(stagedImmersiveVideos[0], 'auto');
+        idleRun(loadStage3Splat, 600);
     }
 
-    // Stage 3: Immersive VR research chapters (following 3D room)
-    const stagedImmersiveVideos = Array.from(document.querySelectorAll('#immersive video[data-immersive-video]'));
-    const immersiveSection = document.getElementById('immersive');
+    function loadStage3Splat() {
+        if (stage3Done) return;
+        stage3Done = true;
+        if (splatVideoEl) ensureVideoSource(splatVideoEl, 'auto');
+        idleRun(loadStage4VRRemainder, 800);
+    }
 
-    function loadStage3VRSequence() {
-        if (stage3Started) return;
-        stage3Started = true;
-        // Chapter 0 first for instant play, then stagger 1 and 2 to avoid bandwidth bursts
-        if (stagedImmersiveVideos[0]) ensureVideoSource(stagedImmersiveVideos[0]);
+    function loadStage4VRRemainder() {
+        if (stage4Started) return;
+        stage4Started = true;
+        if (stagedImmersiveVideos[1]) ensureVideoSource(stagedImmersiveVideos[1], 'metadata');
         idleRun(() => {
-            if (stagedImmersiveVideos[1]) ensureVideoSource(stagedImmersiveVideos[1]);
-            idleRun(() => {
-                if (stagedImmersiveVideos[2]) ensureVideoSource(stagedImmersiveVideos[2]);
-            }, 900);
-        }, 700);
+            if (stagedImmersiveVideos[2]) ensureVideoSource(stagedImmersiveVideos[2], 'metadata');
+        }, 900);
     }
 
-    // Default path: wait for Stage 1 hero, then load Stage 2 (3D room)
-    waitForHeroReady().then(loadStage2Splat);
+    // Default path: wait for Stage 1 hero, then load Stage 2 -> Stage 3 -> Stage 4
+    waitForHeroReady().then(loadStage2ImmersiveLead);
 
-    // Fast-scroll escape hatches: if user scrolls quickly into either section
-    if (splatSection && 'IntersectionObserver' in window && splatVideoEl) {
-        const splatScrollObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    loadStage2Splat();
-                    splatScrollObserver.disconnect();
-                }
-            });
-        }, { root: null, rootMargin: '600px 0px', threshold: 0 });
-        splatScrollObserver.observe(splatSection);
-    }
-
+    // Fast-scroll escape hatches: if user scrolls quickly into either research section
     if (immersiveSection && 'IntersectionObserver' in window && stagedImmersiveVideos.length > 0) {
         const immersiveScrollObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    loadStage3VRSequence();
+                    loadStage2ImmersiveLead();
                     immersiveScrollObserver.disconnect();
                 }
             });
@@ -129,25 +138,38 @@ document.addEventListener('DOMContentLoaded', () => {
         immersiveScrollObserver.observe(immersiveSection);
     }
 
-    // MRKE Showcase video: lazy load and play only when approaching viewport
-    const mrkeVideo = document.getElementById('mrke-showcase-video');
-    if (mrkeVideo && 'IntersectionObserver' in window) {
-        const mrkeObserver = new IntersectionObserver((entries) => {
+    if (splatSection && 'IntersectionObserver' in window && splatVideoEl) {
+        const splatScrollObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    ensureVideoSource(mrkeVideo);
-                    const playPromise = mrkeVideo.play();
+                    loadStage3Splat();
+                    splatScrollObserver.disconnect();
+                }
+            });
+        }, { root: null, rootMargin: '600px 0px', threshold: 0 });
+        splatScrollObserver.observe(splatSection);
+    }
+
+    // Below-the-fold showcase videos (#showcases): lazy load and play only when approaching viewport
+    const lazyAutoplayVideos = document.querySelectorAll('video[data-lazy-autoplay]');
+    if (lazyAutoplayVideos.length > 0 && 'IntersectionObserver' in window) {
+        const showcaseVideoObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                const video = entry.target;
+                if (entry.isIntersecting) {
+                    ensureVideoSource(video, 'auto');
+                    const playPromise = video.play();
                     if (playPromise !== undefined) {
                         playPromise.catch(() => {});
                     }
-                } else if (mrkeVideo.dataset.loaded === 'true') {
-                    mrkeVideo.pause();
+                } else if (video.dataset.loaded === 'true') {
+                    video.pause();
                 }
             });
         }, { root: null, rootMargin: '300px 0px', threshold: 0.1 });
-        mrkeObserver.observe(mrkeVideo);
-    } else if (mrkeVideo) {
-        ensureVideoSource(mrkeVideo);
+        lazyAutoplayVideos.forEach((video) => showcaseVideoObserver.observe(video));
+    } else {
+        lazyAutoplayVideos.forEach((video) => ensureVideoSource(video, 'metadata'));
     }
 
     // ----------------------------------------------------
@@ -387,12 +409,12 @@ document.addEventListener('DOMContentLoaded', () => {
             slide.classList.toggle('active', isActive);
             const video = slide.querySelector('video');
             if (isActive) {
-                // Stage 2 on-demand: user navigation always wins over staging
-                ensureVideoSource(video);
+                // On-demand chapter switch always wins over staging
+                ensureVideoSource(video, 'auto');
                 // Preload the next chapter so arrow/swipe feels instant
                 const nextSlide = immersiveSlides[(immersiveIndex + 1) % total];
                 const nextVideo = nextSlide ? nextSlide.querySelector('video') : null;
-                if (nextVideo) ensureVideoSource(nextVideo);
+                if (nextVideo) ensureVideoSource(nextVideo, 'metadata');
             } else if (video && !video.paused) {
                 video.pause();
             }
@@ -436,7 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.stopPropagation();
         const video = getActiveImmersiveVideo();
         if (!video) return;
-        ensureVideoSource(video);
+        ensureVideoSource(video, 'auto');
         if (video.paused) video.play().catch(() => {});
         else video.pause();
     });
@@ -444,7 +466,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.stopPropagation();
         const video = getActiveImmersiveVideo();
         if (!video) return;
-        ensureVideoSource(video);
+        ensureVideoSource(video, 'auto');
         video.muted = !video.muted;
         syncImmersiveButtons();
     });
@@ -456,7 +478,7 @@ document.addEventListener('DOMContentLoaded', () => {
         video.addEventListener('volumechange', syncImmersiveButtons);
         video.addEventListener('ended', syncImmersiveButtons);
         video.addEventListener('click', () => {
-            ensureVideoSource(video);
+            ensureVideoSource(video, 'auto');
             if (video.paused) video.play().catch(() => {});
             else video.pause();
         });
@@ -514,7 +536,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function toggleSplatPlayback() {
         if (!splatVideo) return;
-        ensureVideoSource(splatVideo);
+        ensureVideoSource(splatVideo, 'auto');
         if (splatVideo.paused) splatVideo.play().catch(() => {});
         else splatVideo.pause();
     }
@@ -526,7 +548,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         if (splatMute) splatMute.addEventListener('click', (e) => {
             e.stopPropagation();
-            ensureVideoSource(splatVideo);
+            ensureVideoSource(splatVideo, 'auto');
             splatVideo.muted = !splatVideo.muted;
             syncSplatButtons();
         });
