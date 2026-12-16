@@ -12480,7 +12480,7 @@ const j2 = /* @__PURE__ */ $d(Y2), q2 = {
       sectionIndex: 4,
       position: { x: 4e3, y: 0 },
       width: 920,
-      chapterLabel: "Systems Integration"
+      chapterLabel: "R&D Engineering"
     },
     {
       id: "section-5",

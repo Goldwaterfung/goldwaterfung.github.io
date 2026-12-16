@@ -42,7 +42,7 @@ export const virtualPrincipalConfig: CaseGraphConfig = {
       sectionIndex: 4,
       position: { x: 4000, y: 0 },
       width: 920,
-      chapterLabel: 'Systems Integration',
+      chapterLabel: 'R&D Engineering',
     },
     {
       id: 'section-5',
